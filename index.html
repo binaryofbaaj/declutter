@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Declutter for Mac: sort the mess, undo it if you like</title>
-<meta name="description" content="Declutter shows what fills your Mac, clears what grows back by itself, and sorts loose files into folders. Every move can be undone until you empty the Trash.">
+<meta name="description" content="Declutter shows what fills your Mac, clears what grows back by itself, sorts loose files into folders and removes apps you no longer use. Every move can be undone until you empty the Trash.">
 <meta property="og:title" content="Declutter for Mac">
 <meta property="og:description" content="Sort the mess. Undo it if you like.">
-<meta property="og:image" content="https://binaryofbaaj.github.io/declutter/img/app-leaf-light.webp">
+<meta property="og:image" content="https://binaryofbaaj.github.io/declutter/img/home-leaf-light.webp">
 <meta name="theme-color" content="#0b5139">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=2549d0d9">
-<script defer src="site.js?v=a0971b6a"></script>
+<link rel="stylesheet" href="site.css?v=bec5eefa">
+<script defer src="site.js?v=e75f5ac1"></script>
 </head>
 <body>
 <a class="skip" href="#disk">Skip to the details</a>
@@ -22,11 +22,11 @@
  <canvas class="wall" id="wall" aria-hidden="true"></canvas>
  <header class="top">
   <a class="brand" href="#top"><svg aria-hidden="true"><use href="#leaf"/></svg>Declutter</a>
-  <nav aria-label="Main"><a href="#disk">Space</a><a href="#files">Files</a><a href="#safety">Safety</a><a href="#price">Questions</a><a href="#testers">Become a tester</a></nav>
+  <nav aria-label="Main"><a href="#disk">Space</a><a href="#files">Files</a><a href="#app">The app</a><a href="#safety">Safety</a><a href="#price">Questions</a><a href="#testers">Become a tester</a></nav>
  </header>
  <div class="pitch">
   <h1>Sort the mess. Undo it if you like.</h1>
-  <p>Declutter is a Mac app that shows what fills your disk, clears what grows back by itself, and puts loose files into folders.</p>
+  <p>Declutter is a Mac app that shows what fills your disk, clears what grows back by itself, and sorts loose files into folders.</p>
   <div class="actions"><a class="btn light" href="#price">Coming soon</a><button class="btn line" id="sort" type="button">Sort these files</button></div>  <p class="status" id="status" role="status">27 loose files. Drag them around, or let Declutter do it.</p>
   <div class="by" id="by" role="group" aria-label="Group files by" hidden><span>Group by</span><button type="button" data-by="topic" aria-pressed="true">Topic</button><button type="button" data-by="kind" aria-pressed="false">Kind</button><button type="button" data-by="month" aria-pressed="false">Month</button></div>
  </div>
@@ -69,11 +69,20 @@
   <div class="chips" id="chips"><span class="chip" data-g="0" style="--t:-5deg"><b>invoice</b>-07.pdf</span><span class="chip" data-g="1" style="--t:3deg"><b>goa</b>-beach.jpg</span><span class="chip" data-g="2" style="--t:-2deg">Lab <b>Physics</b>.pdf</span><span class="chip" data-g="1" style="--t:4deg">sunset <b>goa</b>.jpg</span><span class="chip" data-g="2" style="--t:-4deg"><b>physics</b>_4.pdf</span><span class="chip" data-g="0" style="--t:2deg">My <b>Invoice</b>.pdf</span><span class="chip" data-g="2" style="--t:3deg"><b>physics</b> notes.txt</span><span class="chip" data-g="0" style="--t:-3deg"><b>INVOICE</b> (2).pdf</span><span class="chip" data-g="1" style="--t:5deg"><b>Goa</b>_12.jpg</span></div>
   <button type="button" class="btn line" id="mix">Mix them up</button>
  </div>
+</section>
+
+<section class="app" id="app">
+ <div class="appHead">
+  <h2>Have a look around</h2>
+  <div><div class="views" id="views" role="group" aria-label="Screen to show"><button type="button" data-view="home" aria-pressed="true">Home</button><button type="button" data-view="space" aria-pressed="false">Free up space</button><button type="button" data-view="map" aria-pressed="false">Disk map</button><button type="button" data-view="files" aria-pressed="false">Sort files</button><button type="button" data-view="apps" aria-pressed="false">Apps</button></div>
+  <p class="lead" id="viewNote" role="status">Your free space over time and the whole disk to scale, with a way into everything else.</p></div>
+ </div>
  <figure>
-  <div class="tilt" id="tilt"><img id="shot" src="img/app-leaf-light.webp" width="2080" height="1416" alt="Declutter after sorting a Downloads folder. It lists the five new folders, how many files each holds, and a button to undo everything."></div>
+  <div class="tilt" id="tilt"><img id="shot" src="img/home-leaf-light.webp" width="2200" height="1416" alt="The Home screen of Declutter: 5 GB free of 245 GB, a chart of free space, the disk drawn to scale, and tiles for the disk map, files, apps and memory."></div>
   <figcaption>
    <div class="tones" id="tones" role="group" aria-label="Colour theme"><button type="button" data-tone="leaf" aria-pressed="true">Leaf</button><button type="button" data-tone="ocean" aria-pressed="false">Ocean</button><button type="button" data-tone="plum" aria-pressed="false">Plum</button><button type="button" data-tone="clay" aria-pressed="false">Clay</button><button type="button" data-tone="graphite" aria-pressed="false">Graphite</button></div>
    <button type="button" class="mode" id="mode" aria-pressed="false">Show it in dark</button>
+   <p class="soft">Real screens of Declutter 0.8, showing an example Mac.</p>
   </figcaption>
  </figure>
 </section>
@@ -110,9 +119,11 @@
 <section class="more">
  <h2>Also in Declutter</h2>
  <dl>
-  <div><div class="scene twins" aria-hidden="true"><i></i><i></i></div><dt>Exact copies</dt><dd>Finds files with the same contents, byte for byte, even when their names differ. One always stays.</dd></div>
+  <div><div class="scene twins" aria-hidden="true"><i></i><i></i></div><dt>Exact copies</dt><dd>Finds files with the same contents, byte for byte, even when their names differ. One always stays. It spots old screenshots and empty folders too.</dd></div>
+  <div><div class="scene tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div><dt>Disk map</dt><dd>Your folders as areas, drawn by size. Press one to go inside. The map only looks and never moves anything.</dd></div>
+  <div><div class="scene dock" aria-hidden="true"><i></i><i></i><i></i></div><dt>Apps</dt><dd>See what each app takes and when you last opened it. Remove one and its settings stay, unless you tick them too.</dd></div>
   <div><div class="scene bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><dt>Memory</dt><dd>Shows which apps hold your memory and which development servers you left running. It never quits anything for you.</dd></div>
-  <div><div class="scene back" aria-hidden="true"><b></b><i></i></div><dt>History</dt><dd>Every move is written down with its date and size, next to a button that puts it back.</dd></div>
+  <div><div class="scene back" aria-hidden="true"><b></b><i></i></div><dt>History</dt><dd>Every move is written down with its date and size, next to a button that puts it back. Search it to find where a file went.</dd></div>
   <div><div class="scene home" aria-hidden="true"><b></b><i></i><i></i><i></i></div><dt>Private by design</dt><dd>No account and no analytics. Your file names never leave your Mac. Declutter goes online only to check a licence key.</dd></div>
  </dl>
 </section>

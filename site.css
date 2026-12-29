@@ -105,6 +105,17 @@ main .layer:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
 figure{margin:0 auto;max-width:1320px}
 figure img{display:block;width:100%;height:auto;border-radius:clamp(10px,1.4vw,20px);box-shadow:0 0 0 1px #0000001c,0 50px 80px -45px color-mix(in srgb,var(--deep) 75%,transparent)}
 figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:26px}
+/* The screens sit on white, between the green of the files and the vine. */
+.app{padding-top:clamp(88px,10vw,150px)}
+.appHead{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px);align-items:end;max-width:1320px;margin:0 auto clamp(32px,4vw,56px)}
+.views{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px -14px}
+.views button{border:0;background:none;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:17px;transition:color .3s}
+.views button:hover{background:color-mix(in srgb,var(--hue) 9%,transparent)}
+.views [aria-pressed=true],.views .pill{background:var(--hue)}.views [aria-pressed=true]{color:#fff}.views [aria-pressed=true]:hover{background:none}
+.views .pill{transition:transform .7s var(--spring),width .7s var(--spring),height .7s var(--spring),background .5s}
+#viewNote{min-height:3em;max-width:52ch}
+.tilt{position:relative}.tilt .leaving{position:absolute;inset:0;pointer-events:none}
+figcaption>.soft{width:100%}
 .tones{display:flex;flex-wrap:wrap;gap:6px}
 .tones button,.mode{border:0;background:none;padding:9px 14px 9px 10px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:560;display:flex;align-items:center;gap:9px}
 .tones button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--dot)}
@@ -200,7 +211,7 @@ summary::after{transition:rotate .6s var(--bounce),translate .4s var(--bounce),m
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:1}
 
-/* Four small scenes. The still state already tells the story. */
+/* Small scenes. The still state already tells the story. */
 .scene{position:relative;height:84px;width:132px;margin-bottom:20px}
 .scene i,.scene b{position:absolute;display:block}
 .scene *{animation-play-state:paused!important}.scene.live *{animation-play-state:running!important}
@@ -214,6 +225,13 @@ summary::after{transition:rotate .6s var(--bounce),translate .4s var(--bounce),m
 .scene.bars i:nth-child(2){background:var(--amber)}
 .moves .bars i{animation:breathe 3.2s ease-in-out infinite alternate}.moves .bars i:nth-child(2){animation-duration:2.3s}.moves .bars i:nth-child(3){animation-duration:4.1s}.moves .bars i:nth-child(4){animation-duration:2.7s}
 @keyframes breathe{from{transform:scaleY(.72)}to{transform:scaleY(1)}}
+.tiles i{border-radius:7px;background:color-mix(in srgb,var(--hue) 30%,var(--page));transform-origin:0 0}
+.tiles i:nth-child(1){left:0;top:4px;width:70px;height:76px}.tiles i:nth-child(2){left:75px;top:4px;width:55px;height:44px;background:var(--hue)}.tiles i:nth-child(3){left:75px;top:53px;width:30px;height:27px;background:var(--amber)}.tiles i:nth-child(4){left:110px;top:53px;width:20px;height:27px}
+.moves .tiles i:nth-child(2){z-index:1;animation:dive 5s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes dive{0%,25%{transform:none}50%,75%{transform:translateX(-75px) scale(2.36,1.727)}100%{transform:none}}
+.dock i{width:38px;height:38px;border-radius:10px;top:32px;background:var(--hue)}.dock i:nth-child(1){left:0}.dock i:nth-child(2){left:47px;background:var(--amber)}.dock i:nth-child(3){left:94px}
+.moves .dock i:nth-child(2){animation:leave 5s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes leave{0%,25%{transform:none;opacity:1}40%{transform:translateY(-26px);opacity:1}55%{transform:translateY(-30px) scale(.3);opacity:0}56%{transform:scale(.3);opacity:0}75%,100%{transform:none;opacity:1}}
 .back b{inset:4px auto auto 0;width:76px;height:76px;border-radius:50%;border:7px solid var(--hue);border-left-color:transparent;rotate:-10deg}
 .back b::after{content:"";position:absolute;left:-13px;top:4px;border:12px solid transparent;border-bottom:17px solid var(--hue);rotate:-52deg}
 .back i{left:35px;top:20px;width:6px;height:27px;border-radius:3px;background:var(--amber);transform-origin:50% 23px}
@@ -331,7 +349,7 @@ summary::after{transition:rotate .6s var(--bounce),translate .4s var(--bounce),m
  .top nav a:not(:last-child){display:none}
  .pitch{position:relative;top:0;transform:none;left:0;width:auto;padding:26px var(--edge) 0}
  .desk{position:relative;inset:auto;height:710px;margin-top:18px}
- .disk,.filesText,.inner,.price,.testers{grid-template-columns:minmax(0,1fr)}
+ .disk,.filesText,.appHead,.inner,.price,.testers{grid-template-columns:minmax(0,1fr)}
  .core{--u:2.2px;max-width:440px;grid-row:2;margin-top:40px}
  .layer{font-size:12.5px}
 }

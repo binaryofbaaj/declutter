@@ -207,16 +207,17 @@ mix.onclick=()=>arrange(!reads.classList.contains('sorted'))
 if(still)arrange(true);else{mixed.forEach((c,i)=>c.style.gridArea=`${(i/3|0)+1} / ${i%3+1}`);mix.textContent='Sort the names';new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>{if(!reads.classList.contains('sorted'))arrange(true)},700)}},{threshold:.7}).observe(chipBox)}
 
 /* Themes: the same five as in the app */
-let tone='leaf',dark=false
+let tone='leaf',dark=false,view='home'
 const shot=$('#shot'),modeButton=$('#mode'),toneMeta=$('meta[name=theme-color]')
+function paintShot(){shot.src=`img/${view}-${tone}-${dark?'dark':'light'}.webp`;shot.alt=views[view][1]}
 function paint(){
  document.documentElement.dataset.tone=tone
- const src=`img/app-${tone}-${dark?'dark':'light'}.webp`;shot.src=src
+ paintShot()
  growWall?.();toneMeta.content=getComputedStyle(document.documentElement).getPropertyValue('--deep').trim()
 }
 /* A new colour spreads out from the button you pressed. */
 async function spreadFrom(b,change){
- await Promise.race([new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=`img/app-${b.dataset.tone||tone}-${(b===modeButton?!dark:dark)?'dark':'light'}.webp`}),new Promise(r=>setTimeout(r,900))])
+ await Promise.race([new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=`img/${view}-${b.dataset.tone||tone}-${(b===modeButton?!dark:dark)?'dark':'light'}.webp`}),new Promise(r=>setTimeout(r,900))])
  if(still||!document.startViewTransition)return change()
  const r=b.getBoundingClientRect(),x=r.left+Math.min(20,r.width/2),y=r.top+r.height/2,far=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),root=document.documentElement
  root.classList.add('swap');const t=document.startViewTransition(change)
@@ -225,6 +226,25 @@ async function spreadFrom(b,change){
 }
 $('#tones').onclick=e=>{const b=e.target.closest('button');if(b)spreadFrom(b,()=>{tone=b.dataset.tone;press(all('#tones button'),b);paint()})}
 modeButton.onclick=()=>spreadFrom(modeButton,()=>{dark=!dark;modeButton.setAttribute('aria-pressed',dark);modeButton.textContent=dark?'Show it in light':'Show it in dark';paint()})
+
+/* Screens: the next one is uncovered from the side it sits on. */
+const views={
+ home:['Your free space over time and the whole disk to scale, with a way into everything else.','The Home screen of Declutter: 5 GB free of 245 GB, a chart of free space, the disk drawn to scale, and tiles for the disk map, files, apps and memory.'],
+ space:['Everything that could go, stacked by size. Green comes back by itself. Amber is yours to decide.','The Free up space screen: a column of what could go beside a list, with 30 GB safe to clear and 12 GB to check first.'],
+ map:['Walk through your folders by size. Colour marks what Declutter would offer to clear.','The Disk map, showing the Library folder as areas drawn by size. The caches are coloured.'],
+ files:['A Downloads folder after sorting. You see where every file went, and one button undoes it all.','The Sort files screen after sorting a Downloads folder: 27 files in five new folders, and a button to undo everything.'],
+ apps:['What each app takes with its files, and when you last opened it.','The Apps screen: nine example apps with their sizes, when each was last opened, and a button to remove it.']}
+const viewButtons=all('#views button');let asked=0
+$('#views').onclick=async e=>{
+ const b=e.target.closest('button');if(!b||b.dataset.view===view)return
+ const names=Object.keys(views),way=names.indexOf(b.dataset.view)>names.indexOf(view)?1:-1,mine=++asked;view=b.dataset.view;press(viewButtons,b);say($('#viewNote'),views[view][0])
+ const next=new Image();next.src=`img/${view}-${tone}-${dark?'dark':'light'}.webp`;try{await next.decode()}catch{}
+ if(mine!==asked)return
+ const old=shot.cloneNode();old.removeAttribute('id');old.alt='';old.className='leaving';paintShot()
+ if(still)return
+ /* The old screen is wiped away towards the side it sits on, so the two are never seen through each other. */
+ $('#tilt').append(old);old.animate({clipPath:['inset(0)',way>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)']},{duration:620,easing:'cubic-bezier(.5,0,.15,1)',fill:'forwards'}).finished.finally(()=>old.remove())
+}
 
 /* The vine grows one leaf for each question passed, and stops at the first no. */
 const cases={
@@ -277,7 +297,7 @@ if(!still){
  }
  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.35})
  all('h1,main h2,.core').forEach(e=>seen.observe(e))
- for(const box of [by,$('#tones'),$('#cases'),$('#mac'),$('#need')].filter(Boolean)){const p=document.createElement('span');p.className='pill';box.classList.add('slides');box.prepend(p);pills.set(box,p);slide(box);new ResizeObserver(()=>slide(box)).observe(box)}
+ for(const box of [by,$('#tones'),$('#views'),$('#cases'),$('#mac'),$('#need')].filter(Boolean)){const p=document.createElement('span');p.className='pill';box.classList.add('slides');box.prepend(p);pills.set(box,p);slide(box);new ResizeObserver(()=>slide(box)).observe(box)}
  document.fonts?.ready.then(()=>pills.forEach((p,box)=>slide(box)))
  all('.scene').forEach((e,i)=>{e.style.setProperty('--wait',i%2*110+'ms');seen.observe(e)})
  if($('#post'))seen.observe($('#post'))
